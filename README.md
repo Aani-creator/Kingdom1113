@@ -1,28 +1,38 @@
-# Mi Reino
+# KvK Appointment Planner
 
-Next.js: inscripción, calendario por prioridad, equipos de batalla y panel admin. Español e inglés.
+KvK appointment sign-ups and schedule for our Kingshot alliance. Next.js (App Router) + Tailwind + shadcn/ui, with Convex for the database and server functions.
 
-## Personalizar para tu reino
-Edita `lib/config.ts` y cambia el nombre ("Reino 0000" -> el tuyo).
-Textos e idiomas: `lib/i18n.ts` (para añadir un idioma, copia el bloque `en`, tradúcelo y añádelo a `LANGS` y `dicts`).
-Colores: variables al inicio de `app/globals.css`.
+## Pages
 
-## Probar en local (sin configurar nada)
-    npm install
-    npm run dev
+| Page | Path |
+| --- | --- |
+| Sign-up (home) | `/` |
+| Public schedule | `/schedule` |
+| Admin | `/admin` |
 
-Abre http://localhost:3000. No hace falta .env:
-- Los datos se guardan en `.data/db.json` y se crean 3 turnos de ejemplo.
-- Contraseña de /admin en local: `admin`.
+## Development
 
-## Prioridad
-Orden: recursos (mayor primero) y, en empate, orden de inscripción.
-En /admin, "Asignar por prioridad" reparte respetando turno preferido y cupo.
-Los recursos los declara el jugador: el admin puede corregirlos antes de asignar.
+```bash
+pnpm install
+pnpm convex dev   # keeps Convex functions in sync, writes .env.local
+pnpm dev          # http://localhost:3000
+```
 
-## Producción en Vercel
-Vercel no permite escribir archivos, así que necesita Redis:
-1. Sube el repo a GitHub e impórtalo en vercel.com.
-2. Storage / Marketplace -> Upstash Redis -> conectar (crea las variables solas).
-3. Settings -> Environment Variables -> ADMIN_PASSWORD (obligatoria en producción).
-4. Deploy.
+Set the admin password on the Convex deployment (dashboard → Settings → Environment Variables, or):
+
+```bash
+pnpm convex env set ADMIN_PASSWORD 'your-password'
+```
+
+## Layout
+
+- `src/app/` — routes (`/`, `/schedule`, `/admin`)
+- `src/components/kvk/` — planner UI; `src/components/site-nav.tsx` links every page
+- `convex/kvk/` — Convex functions; `convex/schema.ts` holds all tables
+- `convex/lib/kvk.ts` — ranking and auto-assign logic (shared with the browser)
+
+## Deploying (Vercel)
+
+1. In the Convex dashboard, generate a Production deploy key and add it to Vercel as `CONVEX_DEPLOY_KEY`.
+2. Set the Vercel build command to `pnpm convex deploy --cmd 'pnpm build'`.
+3. `pnpm convex env set --prod ADMIN_PASSWORD 'your-password'`.
