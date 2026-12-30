@@ -149,7 +149,7 @@ export function DetailsCard({
         </div>
         <div className="flex flex-col gap-2">
           <Label id="alliance-label">{t("field.alliance")}</Label>
-          <div role="radiogroup" aria-labelledby="alliance-label" className="grid grid-cols-4 gap-2 xl:grid-cols-8">
+          <div role="radiogroup" aria-labelledby="alliance-label" className="grid grid-cols-4 gap-2 xl:grid-cols-7">
             {ALLIANCES.map((tag) => {
               const on = form.alliance === tag;
               return (

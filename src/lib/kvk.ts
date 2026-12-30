@@ -115,45 +115,75 @@ export function formatDuration(minutes: number) {
 
 // One colour per alliance: the small tag, a filled turn tile, and a plain dot.
 export const ALLIANCE_STYLES: Record<string, { tag: string; tile: string; dot: string }> = {
-  VIK: {
+  K9S: {
     tag: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
     tile: "border-sky-500/50 bg-sky-500/10 hover:bg-sky-500/20 dark:bg-sky-500/10 dark:hover:bg-sky-500/20",
     dot: "bg-sky-500",
   },
-  TEA: {
+  LGD: {
     tag: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
     tile: "border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/20 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20",
     dot: "bg-emerald-500",
   },
-  BTF: {
+  TRK: {
     tag: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
     tile: "border-amber-500/50 bg-amber-500/10 hover:bg-amber-500/20 dark:bg-amber-500/10 dark:hover:bg-amber-500/20",
     dot: "bg-amber-500",
   },
-  FFF: {
+  POL: {
     tag: "bg-violet-500/15 text-violet-700 dark:text-violet-300",
     tile: "border-violet-500/50 bg-violet-500/10 hover:bg-violet-500/20 dark:bg-violet-500/10 dark:hover:bg-violet-500/20",
     dot: "bg-violet-500",
   },
-  btf: {
+  FUQ: {
     tag: "bg-rose-500/15 text-rose-700 dark:text-rose-300",
     tile: "border-rose-500/50 bg-rose-500/10 hover:bg-rose-500/20 dark:bg-rose-500/10 dark:hover:bg-rose-500/20",
     dot: "bg-rose-500",
   },
-  ONX: {
+  TrK: {
     tag: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300",
     tile: "border-cyan-500/50 bg-cyan-500/10 hover:bg-cyan-500/20 dark:bg-cyan-500/10 dark:hover:bg-cyan-500/20",
     dot: "bg-cyan-500",
   },
-  BtF: {
+  DBZ: {
     tag: "bg-lime-500/15 text-lime-700 dark:text-lime-300",
     tile: "border-lime-500/50 bg-lime-500/10 hover:bg-lime-500/20 dark:bg-lime-500/10 dark:hover:bg-lime-500/20",
     dot: "bg-lime-500",
   },
-  DEN: {
+  EMP: {
+    tag: "bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300",
+    tile: "border-fuchsia-500/50 bg-fuchsia-500/10 hover:bg-fuchsia-500/20 dark:bg-fuchsia-500/10 dark:hover:bg-fuchsia-500/20",
+    dot: "bg-fuchsia-500",
+  },
+  MAD: {
     tag: "bg-orange-500/15 text-orange-700 dark:text-orange-300",
     tile: "border-orange-500/50 bg-orange-500/10 hover:bg-orange-500/20 dark:bg-orange-500/10 dark:hover:bg-orange-500/20",
     dot: "bg-orange-500",
+  },
+  TOK: {
+    tag: "bg-teal-500/15 text-teal-700 dark:text-teal-300",
+    tile: "border-teal-500/50 bg-teal-500/10 hover:bg-teal-500/20 dark:bg-teal-500/10 dark:hover:bg-teal-500/20",
+    dot: "bg-teal-500",
+  },
+  SGS: {
+    tag: "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300",
+    tile: "border-indigo-500/50 bg-indigo-500/10 hover:bg-indigo-500/20 dark:bg-indigo-500/10 dark:hover:bg-indigo-500/20",
+    dot: "bg-indigo-500",
+  },
+  SRC: {
+    tag: "bg-pink-500/15 text-pink-700 dark:text-pink-300",
+    tile: "border-pink-500/50 bg-pink-500/10 hover:bg-pink-500/20 dark:bg-pink-500/10 dark:hover:bg-pink-500/20",
+    dot: "bg-pink-500",
+  },
+  GOT: {
+    tag: "bg-red-500/15 text-red-700 dark:text-red-300",
+    tile: "border-red-500/50 bg-red-500/10 hover:bg-red-500/20 dark:bg-red-500/10 dark:hover:bg-red-500/20",
+    dot: "bg-red-500",
+  },
+  fjy: {
+    tag: "bg-blue-500/15 text-blue-700 dark:text-blue-300",
+    tile: "border-blue-500/50 bg-blue-500/10 hover:bg-blue-500/20 dark:bg-blue-500/10 dark:hover:bg-blue-500/20",
+    dot: "bg-blue-500",
   },
 };
 

@@ -4,7 +4,7 @@
 export const SLOT_COUNT = 48;
 
 // The kingdom taking part. Sign-ups are checked against it through the MightPulse API.
-export const KINGDOM_ID = 2323;
+export const KINGDOM_ID = 1113;
 
 // Town Center level as the game reports it: 1-30, then five steps per Truegold level
 // (31-35 = TG1, 36-40 = TG2, 41-45 = TG3, ...). Admins pick from TC 26 to TG3 when editing.
@@ -23,8 +23,8 @@ export const tcLabelFull = (level: number) => {
 export const MAX_TRUEGOLD = 1_000_000_000;
 
 // The alliances taking part. Every player belongs to exactly one.
-// The top 8 alliances of kingdom 2323 by power. Tags are case-sensitive in the game: BTF, btf and BtF are different alliances.
-export const ALLIANCES = ["TEA", "BTF", "VIK", "FFF", "btf", "ONX", "BtF", "DEN"] as const;
+// The alliances of kingdom 1113 taking part. Tags are case-sensitive in the game: TRK and TrK are different alliances.
+export const ALLIANCES = ["K9S", "LGD", "TRK", "POL", "FUQ", "TrK", "DBZ", "EMP", "MAD", "TOK", "SGS", "SRC", "GOT", "fjy"] as const;
 export type Alliance = (typeof ALLIANCES)[number];
 
 // KvK prep days with appointments: Day 1 construction, Day 2 research, Day 4 training.

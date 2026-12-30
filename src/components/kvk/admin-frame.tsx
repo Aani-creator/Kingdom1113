@@ -273,7 +273,7 @@ function Brand() {
       <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
         <Crown className="size-4.5" />
       </span>
-      2323 Admin
+      1113 Admin
     </span>
   );
 }
