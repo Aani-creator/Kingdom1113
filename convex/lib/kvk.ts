@@ -6,19 +6,18 @@ export const SLOT_COUNT = 48;
 // The kingdom taking part. Sign-ups are checked against it through the MightPulse API.
 export const KINGDOM_ID = 1113;
 
-// Town Center level as the game reports it: 1-30, then five steps per Truegold level
-// (31-35 = TG1, 36-40 = TG2, 41-45 = TG3, ...). Admins pick from TC 26 to TG3 when editing.
+// Town Center level as the game reports it: 1-30, then five steps per Truegold level.
+// 31-34 are still TC 30 (on the way to TG1), 35-39 = TG1, 40-44 = TG2, 45-49 = TG3, ...
 export const TC_MIN_LEVEL = 26;
-export const TC_MAX_LEVEL = 45;
-const tgParts = (level: number) => {
-  const tg = Math.ceil((level - 30) / 5);
-  return { tg, step: level - 30 - (tg - 1) * 5 };
+export const TC_MAX_LEVEL = 70; // TG8
+const tgLevel = (level: number) => Math.max(0, Math.floor((level - 30) / 5));
+export const tcLabel = (level: number) => {
+  const tg = tgLevel(level);
+  return tg ? `TG${tg}` : `TC ${Math.min(level, 30)}`;
 };
-export const tcLabel = (level: number) => (level > 30 ? `TG${tgParts(level).tg}` : `TC ${level}`);
 export const tcLabelFull = (level: number) => {
   if (level <= 30) return `TC ${level}`;
-  const { tg, step } = tgParts(level);
-  return `TG${tg} · ${step}/5`;
+  return `${tcLabel(level)} · ${level % 5}/5`;
 };
 export const MAX_TRUEGOLD = 1_000_000_000;
 

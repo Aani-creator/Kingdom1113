@@ -24,12 +24,17 @@ const timeAgo = (ms: number) => {
   return hours < 48 ? `${hours} h ago` : `${Math.round(hours / 24)} days ago`;
 };
 
-// Town Center groups as the game reports levels (31-35 TG1, 36-40 TG2, 41-45 TG3, 46+ beyond).
+// Town Center groups as the game reports levels: five per Truegold level, starting with TG1 at 35.
 const TC_GROUPS = [
-  { key: "tg3", label: "TG3+", test: (l: number) => l >= 41 },
-  { key: "tg2", label: "TG2", test: (l: number) => l >= 36 && l <= 40 },
-  { key: "tg1", label: "TG1", test: (l: number) => l >= 31 && l <= 35 },
-  { key: "tc", label: "TC 30 or lower", test: (l: number) => l <= 30 },
+  { key: "tg8", label: "TG8+", test: (l: number) => l >= 70 },
+  { key: "tg7", label: "TG7", test: (l: number) => l >= 65 && l <= 69 },
+  { key: "tg6", label: "TG6", test: (l: number) => l >= 60 && l <= 64 },
+  { key: "tg5", label: "TG5", test: (l: number) => l >= 55 && l <= 59 },
+  { key: "tg4", label: "TG4", test: (l: number) => l >= 50 && l <= 54 },
+  { key: "tg3", label: "TG3", test: (l: number) => l >= 45 && l <= 49 },
+  { key: "tg2", label: "TG2", test: (l: number) => l >= 40 && l <= 44 },
+  { key: "tg1", label: "TG1", test: (l: number) => l >= 35 && l <= 39 },
+  { key: "tc", label: "TC 30 or lower", test: (l: number) => l < 35 },
 ] as const;
 
 // One alliance at a time: members in the game who have not signed up, filterable by Town Center level.

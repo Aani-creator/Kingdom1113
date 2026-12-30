@@ -79,11 +79,11 @@ const teamIcon = (name: string) =>
 
 // Town Center badge: one colour per Truegold level, grey below Truegold.
 const levelColor = (level: number) =>
-  level > 40
+  level >= 45
     ? "bg-amber-400/20 text-amber-200"
-    : level > 35
+    : level >= 40
       ? "bg-fuchsia-400/20 text-fuchsia-200"
-      : level > 30
+      : level >= 35
         ? "bg-teal-400/20 text-teal-200"
         : "bg-white/10 text-muted-foreground";
 
